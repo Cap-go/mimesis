@@ -224,6 +224,13 @@ img {
   margin-top: 32px;
 }
 
+.free {
+  margin-top: 18px;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--plum);
+}
+
 .store {
   display: inline-flex;
   align-items: center;
