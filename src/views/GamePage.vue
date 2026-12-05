@@ -84,7 +84,6 @@ function timeUp() {
 }
 
 function nextTurn() {
-  tap()
   game.nextTeam()
   phase.value = 'handoff'
 }
@@ -126,19 +125,16 @@ async function finish() {
 function pause() {
   if (phase.value !== 'playing' || paused.value)
     return
-  tap()
   stopClock()
   paused.value = true
 }
 
 function resume() {
-  tap()
   paused.value = false
   startClock(remaining.value)
 }
 
 function playAgain() {
-  tap()
   game.reset()
   game.nextTeam()
   phase.value = 'handoff'
@@ -178,7 +174,7 @@ onMounted(async () => {
   if (!pool.value.length || game.teamUUID === '-1')
     return resetTo('/teams', 'none')
   if (canvas.value)
-    confetti = createConfetti(canvas.value, { resize: true, useWorker: true })
+    confetti = createConfetti(canvas.value, { resize: true, useWorker: true, disableForReducedMotion: true })
   window.addEventListener('mimesis:hardware-back', onHardwareBack)
   if (import.meta.env.VITE_DEMO)
     stageScene()

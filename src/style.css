@@ -52,6 +52,8 @@
     );
     color-scheme: light;
     -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   html,
@@ -63,24 +65,31 @@
 
   body {
     @apply bg-pizazz-500 font-sans text-plum-900 antialiased;
+  }
+
+  /* Controls never select their label, show a long-press callout or drag: native controls don't. */
+  button,
+  a,
+  label,
+  [role='button'],
+  [role='radio'],
+  [role='tab'] {
     -webkit-user-select: none;
     user-select: none;
-    /* No long-press callouts or image dragging: it's an app, not a page. */
     -webkit-touch-callout: none;
+    touch-action: manipulation;
   }
 
   img {
     -webkit-user-drag: none;
+    -webkit-touch-callout: none;
   }
 
-  input {
-    -webkit-user-select: text;
-    user-select: text;
-  }
-
-  button,
-  a {
-    touch-action: manipulation;
+  /* 16px or larger, or iOS zooms the page into the field. */
+  input,
+  textarea,
+  select {
+    font-size: max(1rem, 16px);
   }
 
   h1,

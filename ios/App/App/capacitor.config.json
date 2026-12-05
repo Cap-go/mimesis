@@ -10,7 +10,7 @@
 			"androidScaleType": "CENTER_CROP"
 		},
 		"CapacitorUpdater": {
-			"version": "3.1.4",
+			"version": "3.17.0",
 			"autoUpdate": true,
 			"autoSplashscreen": true,
 			"directUpdate": "atInstall",
@@ -26,7 +26,8 @@
 	},
 	"ios": {
 		"contentInset": "never",
-		"scrollEnabled": false
+		"scrollEnabled": false,
+		"allowsLinkPreview": false
 	},
 	"packageClassList": [
 		"InAppReviewPlugin",
@@ -38,9 +39,10 @@
 		"PreferencesPlugin",
 		"SplashScreenPlugin",
 		"StatusBarPlugin",
+		"TextZoomPlugin",
 		"CapacitorCrispPlugin",
+		"NativeAudio",
 		"NativeNavigationPlugin",
-		"CapacitorUpdaterPlugin",
-		"NativeAudio"
+		"CapacitorUpdaterPlugin"
 	]
 }

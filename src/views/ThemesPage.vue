@@ -2,7 +2,6 @@
 import type { Theme } from '~/services/api'
 import { useI18n } from 'vue-i18n'
 import AppPage from '~/components/AppPage.vue'
-import { tap } from '~/services/haptics'
 import { currentLocale } from '~/services/i18n'
 import { push } from '~/services/navigation'
 import { useCatalogStore } from '~/store/catalog'
@@ -13,7 +12,6 @@ const catalog = useCatalogStore()
 const game = useGameStore()
 
 function start(theme: Theme) {
-  tap()
   game.theme = theme.id
   game.reset()
   game.nextTeam()
@@ -50,7 +48,7 @@ function start(theme: Theme) {
             <img v-if="theme.icon" :src="theme.icon" alt="" class="size-10 brightness-0 invert" aria-hidden="true">
           </span>
           <span>
-            <span class="block font-display text-xl font-extrabold leading-tight text-plum-900">{{ t(theme.name) }}</span>
+            <span class="block hyphens-auto break-words font-display text-xl font-extrabold leading-tight text-plum-900">{{ t(theme.name) }}</span>
             <span class="mt-0.5 block text-sm font-bold text-plum-500">{{ t('cardsCount', { n: catalog.guessesFor(theme.id).length }) }}</span>
           </span>
         </button>

@@ -32,6 +32,8 @@ const config: CapacitorConfig = {
     contentInset: 'never',
     // Only page content scrolls; the web view itself never bounces like a website.
     scrollEnabled: false,
+    // No Safari link preview when a link is long-pressed: native apps have none.
+    allowsLinkPreview: false,
   },
 }
 
