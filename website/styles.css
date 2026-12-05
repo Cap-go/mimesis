@@ -494,11 +494,19 @@ section {
 .gallery {
   display: flex;
   gap: var(--space-5);
-  margin-top: var(--space-7);
-  padding: 10px 20px 30px;
+  /* Room for the phone shadows, which a scroll container would otherwise clip */
+  margin: var(--space-7) calc(-1 * var(--gutter, 20px)) calc(-1 * var(--space-6));
+  padding: var(--space-2) var(--gutter, 20px) var(--space-10);
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter, 20px);
   scrollbar-width: none;
+}
+
+.gallery:focus-visible {
+  outline-offset: -3px;
+  border-radius: var(--radius);
 }
 
 .gallery::-webkit-scrollbar {
@@ -510,6 +518,21 @@ section {
   flex: none;
   width: 240px;
   scroll-snap-align: center;
+}
+
+/* Wide screens show all five screenshots, no hidden scroller */
+@media (min-width: 1024px) {
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+
+  .gallery .phone {
+    width: auto;
+  }
 }
 
 .built {
@@ -645,6 +668,15 @@ section {
     width: 210px;
   }
 
+  /* Keep the tilted pair centred so neither phone runs off the screen edge */
+  .hero-phones .phone:first-child {
+    left: calc(50% - 190px);
+  }
+
+  .hero-phones .phone:last-child {
+    right: calc(50% - 190px);
+  }
+
   .cards,
   .built {
     grid-template-columns: 1fr;
@@ -686,7 +718,41 @@ section {
   }
 }
 
+@media (max-width: 420px) {
+  .hero-phones {
+    height: 420px;
+  }
+
+  .hero-phones .phone {
+    width: 180px;
+  }
+
+  .hero-phones .phone:first-child {
+    left: calc(50% - 160px);
+  }
+
+  .hero-phones .phone:last-child {
+    right: calc(50% - 160px);
+  }
+}
+
 @media (max-width: 374px) {
+  .hero-phones {
+    height: 380px;
+  }
+
+  .hero-phones .phone {
+    width: 160px;
+  }
+
+  .hero-phones .phone:first-child {
+    left: calc(50% - 140px);
+  }
+
+  .hero-phones .phone:last-child {
+    right: calc(50% - 140px);
+  }
+
   .site-header .brand-name {
     position: absolute;
     width: 1px;
