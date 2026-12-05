@@ -16,6 +16,7 @@ import pinia, { whenHydrated } from './services/pinia'
 import { isNative } from './services/platform'
 import { initSound } from './services/sound'
 import { getStorage, setStorage } from './services/storage'
+import { initTextSize } from './services/text-size'
 import { useCatalogStore } from './store/catalog'
 import { useGameStore } from './store/game'
 import { useSettingsStore } from './store/settings'
@@ -38,6 +39,9 @@ function dismissKeyboardLikeNative(): void {
 
 async function init() {
   dismissKeyboardLikeNative()
+  // iOS web views apply :active only when a touch listener exists: without it, buttons show their
+  // pressed state late or never. A passive no-op listener makes the press show as the finger lands.
+  document.addEventListener('touchstart', () => {}, { passive: true })
   if (isNative)
     void CapacitorUpdater.notifyAppReady()
   initTransitions({ platform: 'auto' })
@@ -73,6 +77,8 @@ async function init() {
     await stageDemo(router)
 
   if (isNative) {
+    // Before the splash hides, so the first screen already uses the person's text size.
+    await initTextSize()
     void StatusBar.setStyle({ style: Style.Light })
     void initSound()
     await SplashScreen.hide()

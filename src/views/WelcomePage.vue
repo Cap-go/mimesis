@@ -4,7 +4,6 @@ import { useI18n } from 'vue-i18n'
 import AppPage from '~/components/AppPage.vue'
 import TimerRing from '~/components/TimerRing.vue'
 import { DEMO_COVER } from '~/services/demo'
-import { tap } from '~/services/haptics'
 import { names } from '~/services/names'
 import { resetTo } from '~/services/navigation'
 import { useCatalogStore } from '~/store/catalog'
@@ -43,7 +42,6 @@ function goTo(step: number) {
 }
 
 function finish() {
-  tap()
   settings.onboarded = true
   resetTo('/teams', 'forward')
 }
@@ -51,7 +49,6 @@ function finish() {
 function next() {
   if (last.value)
     return finish()
-  tap()
   goTo(index.value + 1)
 }
 
@@ -77,13 +74,14 @@ onBeforeUnmount(() => window.removeEventListener('mimesis:hardware-back', onHard
         <span v-else class="min-h-11" aria-hidden="true" />
       </div>
 
-      <div ref="track" class="no-scrollbar -mx-5 flex min-h-0 flex-1 snap-x snap-mandatory overflow-x-auto" @scroll.passive="onScroll">
+      <div ref="track" class="no-scrollbar -mx-5 flex min-h-0 flex-1 snap-x snap-mandatory overflow-x-auto overscroll-x-contain" @scroll.passive="onScroll">
         <section
           v-for="(step, i) in steps" :key="step"
-          class="flex w-full shrink-0 snap-center flex-col items-center justify-center px-5 pb-6 text-center short:flex-row short:gap-10 short:pb-2 short:text-left"
+          class="flex w-full shrink-0 snap-center flex-col items-center overflow-y-auto overscroll-y-contain px-5 pb-6 text-center short:flex-row short:justify-center short:gap-10 short:pb-2 short:text-left"
           :aria-hidden="i !== index"
         >
-          <div class="flex h-72 w-full max-w-sm shrink-0 items-center justify-center short:h-48 short:w-72 short:scale-75" aria-hidden="true">
+          <!-- Auto margins centre the step, and collapse so large text scrolls instead of clipping. -->
+          <div class="mt-auto flex h-72 w-full max-w-sm shrink-0 items-center justify-center short:mt-0 short:h-48 short:w-72 short:scale-75" aria-hidden="true">
             <img v-if="step === 'welcome'" src="/assets/icon/icon.png" alt="" class="size-44 -rotate-6 rounded-[2.75rem] shadow-card">
 
             <div v-else-if="step === 'teams'" class="flex w-full flex-col gap-3">
@@ -117,7 +115,7 @@ onBeforeUnmount(() => window.removeEventListener('mimesis:hardware-back', onHard
             </div>
           </div>
 
-          <div>
+          <div class="mb-auto short:mb-0">
             <h1 class="mt-6 text-4xl font-extrabold leading-tight text-plum-900 short:mt-0 short:text-3xl">
               {{ t(`onb${i + 1}Title`) }}
             </h1>
@@ -128,14 +126,19 @@ onBeforeUnmount(() => window.removeEventListener('mimesis:hardware-back', onHard
         </section>
       </div>
 
-      <div class="flex shrink-0 justify-center gap-2 py-4 short:py-2" role="tablist">
+      <!-- Each dot sits in a 44pt tap target; only the dot itself is drawn. -->
+      <div class="flex shrink-0 justify-center py-1 short:py-0" role="tablist">
         <button
           v-for="(step, i) in steps" :key="step"
           type="button" role="tab" :aria-selected="i === index" :aria-label="t(`onb${i + 1}Title`)"
-          class="h-2.5 rounded-full transition-all duration-300"
-          :class="i === index ? 'w-8 bg-rose-500' : 'w-2.5 bg-plum-900/25'"
+          class="flex h-11 min-w-7 items-center justify-center px-1"
           @click="goTo(i)"
-        />
+        >
+          <span
+            class="h-2.5 rounded-full transition-all duration-300"
+            :class="i === index ? 'w-8 bg-rose-500' : 'w-2.5 bg-plum-900/25'"
+          />
+        </button>
       </div>
       <button type="button" class="btn-primary mb-4 w-full shrink-0 text-xl short:mb-2" @click="next()">
         {{ last ? t('onbStart') : t('onbNext') }}

@@ -3,7 +3,7 @@ import { setupPage } from '@capgo/capacitor-transitions/vue'
 import { onMounted, onUnmounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
-import { back, setTitleCollapsed } from '~/services/navigation'
+import { back, setActiveContent, setTitleCollapsed } from '~/services/navigation'
 import { isNative, platform } from '~/services/platform'
 
 const props = defineProps<{
@@ -40,22 +40,28 @@ function syncScroll(y: number) {
     setTitleCollapsed(y > 36)
 }
 
+function content(): HTMLElement | null {
+  return pageRef.value?.querySelector('cap-content') ?? null
+}
+
 function onScroll(event: Event) {
   syncScroll((event.target as HTMLElement).scrollTop)
 }
 
 onMounted(() => {
   if (pageRef.value) {
+    setActiveContent(content())
     cleanup = setupPage(pageRef.value, {
       onWillEnter: () => {
         active = true
+        setActiveContent(content())
       },
       onWillLeave: () => {
         active = false
       },
       onDidEnter: () => {
         // Cached pages come back with their scroll position: match the title to it.
-        syncScroll(pageRef.value?.querySelector('cap-content')?.scrollTop ?? 0)
+        syncScroll(content()?.scrollTop ?? 0)
         emit('enter')
       },
     })

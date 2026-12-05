@@ -14,7 +14,6 @@ function color(index: number) {
 }
 
 function play() {
-  tap()
   push('/themes')
 }
 </script>
@@ -25,7 +24,7 @@ function play() {
       <button
         v-for="option in [{ duo: false, label: t('modeTeams') }, { duo: true, label: t('modeDuo') }]" :key="option.label"
         type="button" role="radio" :aria-checked="game.duo === option.duo"
-        class="min-h-11 rounded-xl font-display text-lg font-bold transition"
+        class="min-h-11 rounded-xl font-display text-lg font-bold transition active:scale-[0.97]"
         :class="game.duo === option.duo ? 'bg-rose-500 text-white shadow' : 'text-plum-700'"
         @click="tap(); game.duo = option.duo"
       >
@@ -49,6 +48,9 @@ function play() {
             :placeholder="t('playerLabel', { n: index + 1 })"
             enterkeyhint="done"
             autocomplete="off"
+            autocapitalize="words"
+            autocorrect="off"
+            spellcheck="false"
             @input="game.renameSolo(side, ($event.target as HTMLInputElement).value.trim())"
           >
         </li>
@@ -80,13 +82,16 @@ function play() {
               :placeholder="t('teamLabel', { n: index + 1 })"
               enterkeyhint="done"
               autocomplete="off"
+              autocapitalize="words"
+              autocorrect="off"
+              spellcheck="false"
             >
             <button
               v-if="game.teams.length > 2"
               type="button"
               class="flex size-11 items-center justify-center rounded-full text-plum-500 active:bg-plum-900/5"
               :aria-label="t('removeTeam')"
-              @click="tap(); game.removeTeam(team.uuid)"
+              @click="game.removeTeam(team.uuid)"
             >
               <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" /></svg>
             </button>
@@ -108,20 +113,23 @@ function play() {
                 :aria-label="t('playerName')"
                 enterkeyhint="done"
                 autocomplete="off"
+                autocapitalize="words"
+                autocorrect="off"
+                spellcheck="false"
               >
               <button
                 v-if="team.players.length > 2"
                 type="button"
                 class="flex size-11 shrink-0 items-center justify-center rounded-full text-plum-500 active:bg-plum-900/5"
                 :aria-label="t('removePlayer', { name: player.name })"
-                @click="tap(); game.removePlayer(team, player.uuid)"
+                @click="game.removePlayer(team, player.uuid)"
               >
                 <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
               </button>
             </li>
           </TransitionGroup>
           <div class="px-3 pb-3 pt-1">
-            <button type="button" class="btn-ghost w-full justify-start text-base" @click="tap(); game.addPlayer(team)">
+            <button type="button" class="btn-ghost w-full justify-start text-base" @click="game.addPlayer(team)">
               <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
               {{ t('addPlayer') }}
             </button>
@@ -132,7 +140,7 @@ function play() {
       <button
         type="button"
         class="mt-4 flex min-h-16 w-full items-center justify-center gap-2 rounded-card border-2 border-dashed border-plum-900/25 font-display text-lg font-bold text-plum-900/70 transition active:scale-[0.98] active:bg-white/10"
-        @click="tap(); game.addTeam()"
+        @click="game.addTeam()"
       >
         <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
         {{ t('addTeam') }}

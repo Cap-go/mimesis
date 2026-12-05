@@ -45,7 +45,7 @@ onMounted(async () => {
             <button
               v-for="value in ROUND_OPTIONS" :key="value"
               type="button" role="radio" :aria-checked="settings.roundSeconds === value"
-              class="min-h-11 rounded-xl font-display font-bold transition"
+              class="min-h-11 rounded-xl font-display font-bold transition active:scale-[0.97]"
               :class="settings.roundSeconds === value ? 'bg-rose-500 text-white shadow' : 'text-plum-700'"
               @click="tap(); settings.roundSeconds = value"
             >
@@ -61,7 +61,7 @@ onMounted(async () => {
             <button
               v-for="value in SCORE_OPTIONS" :key="value"
               type="button" role="radio" :aria-checked="settings.targetScore === value"
-              class="min-h-11 rounded-xl font-display font-bold transition"
+              class="min-h-11 rounded-xl font-display font-bold transition active:scale-[0.97]"
               :class="settings.targetScore === value ? 'bg-rose-500 text-white shadow' : 'text-plum-700'"
               @click="tap(); settings.targetScore = value"
             >

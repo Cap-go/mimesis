@@ -5,7 +5,6 @@ import { NativeNavigation } from '@capgo/capacitor-native-navigation'
 import { setDirection, setNavigation } from '@capgo/capacitor-transitions/vue'
 import { watch } from 'vue'
 import { useGameStore } from '~/store/game'
-import { tap } from './haptics'
 import { i18n, messagesVersion } from './i18n'
 import { isNative, platform } from './platform'
 
@@ -95,6 +94,21 @@ export function back(fallback = '/teams'): void {
     router.back()
   else
     void router.replace(fallback)
+}
+
+// The scroller of the page on screen; cached pages keep theirs in the DOM.
+let activeContent: HTMLElement | null = null
+
+export function setActiveContent(content: HTMLElement | null): void {
+  activeContent = content
+}
+
+// Tapping the tab you are on scrolls its page back to the top, like system apps.
+export function selectTab(path: string): void {
+  if (router.currentRoute.value.path !== path)
+    return resetTo(path, 'none')
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  activeContent?.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' })
 }
 
 // Large titles collapse to an inline title once the page scrolls, like system apps.
@@ -218,15 +232,13 @@ export async function initNavigation(appRouter: Router): Promise<void> {
   await syncNativeChrome(router.currentRoute.value)
   await NativeNavigation.addListener('tabSelect', ({ id }) => {
     if (id === playActionId) {
-      if (router.currentRoute.value.path === '/teams' && useGameStore().canStart) {
-        tap()
+      if (router.currentRoute.value.path === '/teams' && useGameStore().canStart)
         push('/themes')
-      }
       return
     }
     const target = tabs.find(item => item.id === id)
-    if (target && router.currentRoute.value.path !== target.path)
-      resetTo(target.path, 'none')
+    if (target)
+      selectTab(target.path)
   })
   await NativeNavigation.addListener('navbarBack', () => back())
   await NativeNavigation.addListener('navbarItemTap', ({ id }) => {

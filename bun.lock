@@ -15,6 +15,7 @@
         "@capacitor/preferences": "^8.0.1",
         "@capacitor/splash-screen": "^8.0.2",
         "@capacitor/status-bar": "^8.0.4",
+        "@capacitor/text-zoom": "^8.0.1",
         "@capgo/capacitor-crisp": "^8.2.6",
         "@capgo/capacitor-native-audio": "^8.4.37",
         "@capgo/capacitor-native-navigation": "^8.14.0",
@@ -99,6 +100,8 @@
     "@capacitor/splash-screen": ["@capacitor/splash-screen@8.0.2", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-0C6rYScr13WfAE9nPl4ScOQynmjFv9NT3Th+RZkD4ezYHmER6mcl1/lDYsv7jg3Rj3FOvLrlTlmNkUrr83kZzQ=="],
 
     "@capacitor/status-bar": ["@capacitor/status-bar@8.0.4", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-ZMzBUyHBzwDUxcHadEhvOvmoPmMQGMZgaMRJu8ohELeI6IaxoVH9ZhdF/OHnY3/yykv3Glev8Tnbh4aZY/0B0w=="],
+
+    "@capacitor/text-zoom": ["@capacitor/text-zoom@8.0.1", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-hib9Srjme4DRmbzGYfwAWB5OIl0C3ihjXQNTpMMSVqBUxlHfm3O35H/In6FtNrbJ78ro13Zb0NDDK8o3kLPEnQ=="],
 
     "@capgo/capacitor-crisp": ["@capgo/capacitor-crisp@8.2.6", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-Izv18LgRDL4PEZNccl4qTuA3Rn0eAZOaQ9/2SdfKEJ/RKDvzOg5+p55vVUVt3sf8xXLSrJJLInVH2ZYLJ6570w=="],
 

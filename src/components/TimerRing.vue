@@ -21,8 +21,9 @@ const urgent = computed(() => seconds.value <= 10)
         :stroke-dashoffset="offset"
       />
     </svg>
+    <!-- The numeral is part of the fixed-size dial: it keeps its size when the system text grows. -->
     <span
-      class="absolute inset-0 flex items-center justify-center font-display text-3xl font-extrabold tabular-nums"
+      class="absolute inset-0 flex items-center justify-center font-display text-3xl font-extrabold tabular-nums [-webkit-text-size-adjust:100%] [text-size-adjust:100%]"
       :class="urgent ? 'text-rose-500 animate-pulse' : 'text-plum-900'"
     >{{ seconds }}</span>
   </div>
