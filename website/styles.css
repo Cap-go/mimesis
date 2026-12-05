@@ -54,6 +54,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Anchor targets land below the sticky header */
+  scroll-padding-top: 96px;
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -109,7 +111,8 @@ img {
 }
 
 .container {
-  width: min(1120px, 100% - 40px);
+  --gutter: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
+  width: min(1120px, 100% - 2 * var(--gutter));
   margin-inline: auto;
 }
 
@@ -134,9 +137,9 @@ img {
 /* Header */
 .site-header {
   position: sticky;
-  top: var(--space-3);
+  top: max(var(--space-3), env(safe-area-inset-top));
   z-index: 10;
-  margin-top: var(--space-3);
+  margin-top: max(var(--space-3), env(safe-area-inset-top));
 }
 
 .site-header .bar {
@@ -161,6 +164,10 @@ img {
   font-size: var(--text-lg);
   font-weight: 800;
   text-decoration: none;
+}
+
+.brand-name {
+  white-space: nowrap;
 }
 
 .brand img {
@@ -230,6 +237,12 @@ img {
   user-select: none;
   -webkit-user-select: none;
   transition: background-color var(--duration-hover) ease;
+}
+
+.lang-icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
 }
 
 .lang summary::-webkit-details-marker {
@@ -639,6 +652,48 @@ section {
 
   .site-nav > a:not(.cta) {
     display: none;
+  }
+
+  /* One row on phones: the language switcher collapses to its globe */
+  .site-header .bar {
+    flex-wrap: nowrap;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  }
+
+  .lang summary {
+    justify-content: center;
+    min-width: 44px;
+    padding: 10px;
+  }
+
+  .lang-current {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .lang-caret {
+    display: none;
+  }
+
+  .lang-icon {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (max-width: 374px) {
+  .site-header .brand-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
   }
 }
 
