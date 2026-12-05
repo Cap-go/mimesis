@@ -344,8 +344,8 @@ img {
 }
 
 .free {
-  margin-top: 18px;
-  font-size: 17px;
+  margin-top: var(--space-4);
+  font-size: var(--text-base);
   font-weight: 800;
   color: var(--plum);
 }
