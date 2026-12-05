@@ -7,27 +7,25 @@
   const video = document.querySelector('[data-video]')
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
   if (video && 'IntersectionObserver' in window) {
-    let pausedByUser = false
-    let pausing = false
-    video.addEventListener('pause', () => {
-      if (!pausing)
-        pausedByUser = true
-      pausing = false
-    })
-    video.addEventListener('play', () => {
-      pausedByUser = false
-    })
+    // Only two plays are ours: the first one, and resuming a pause we made when
+    // the video left the screen. Any other paused video was paused by the
+    // visitor (or never started) and stays paused.
+    let started = false
+    let pausedOffscreen = false
 
     new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
           if (video.preload !== 'auto')
             video.preload = 'auto'
-          if (!reduceMotion.matches && !pausedByUser && video.paused)
+          const ours = !started || pausedOffscreen
+          started = true
+          pausedOffscreen = false
+          if (ours && video.paused && !reduceMotion.matches)
             video.play().catch(() => {})
         }
         else if (!video.paused) {
-          pausing = true
+          pausedOffscreen = true
           video.pause()
         }
       }
