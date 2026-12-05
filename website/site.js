@@ -15,7 +15,9 @@
 
     new IntersectionObserver((entries) => {
       for (const entry of entries) {
-        if (entry.isIntersecting) {
+        // threshold only decides when we are called; isIntersecting is true for
+        // a single visible pixel, so check how much of the video is on screen.
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
           if (video.preload !== 'auto')
             video.preload = 'auto'
           const ours = !started || pausedOffscreen
