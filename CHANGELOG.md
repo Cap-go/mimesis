@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.18.0](https://github.com/Cap-go/mimesis/compare/3.17.0...3.18.0) (2026-12-05)
+
+
+### Features
+
+* native app feel, system text size, "free forever" on the website ([#40](https://github.com/Cap-go/mimesis/issues/40)) ([314392e](https://github.com/Cap-go/mimesis/commit/314392e27a5519d024c71421c1939d6b116f2a1e))
+
 ## [3.17.0](https://github.com/Cap-go/mimesis/compare/3.16.0...3.17.0) (2026-10-28)
 
 
