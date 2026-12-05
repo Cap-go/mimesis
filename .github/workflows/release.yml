@@ -150,10 +150,14 @@ jobs:
           while read -r code listing; do
             NOTES+=(--store-release-notes-locale "$code=$(jq -r .whatsNew "store/listing/$listing.json")")
           done < <(jq -r --arg k "$STORE_KEY" 'to_entries[] | .key as $l | .value[$k][] | "\(.) \($l)"' store/locales.json)
+          # --output-upload keeps every build (store-bound or not) on Capgo so it can be installed in the
+          # Capgo cloud simulator (iOS gets a .simulator.ipa, Android the APK); kept for 7 days.
           bunx @capgo/cli@latest build request "$APP_ID" \
             --platform ${{ matrix.platform }} \
             --store-release-name "${{ needs.version.outputs.version }}" \
             --store-release-notes "$(jq -r .whatsNew store/listing/en-US.json)" \
             "${NOTES[@]}" \
             --ai-analytics \
+            --output-upload \
+            --output-retention 7d \
             $REVIEW $SYNC
