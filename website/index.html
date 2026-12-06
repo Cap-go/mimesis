@@ -2,10 +2,10 @@
 <html lang="en" data-locale="en" data-complete="true">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title data-i18n="meta.title">Mimesis · The charades game for friends</title>
     <meta name="description" content="Mimesis, the charades game for family and friends. Free forever. One phone, teams, zero words." data-i18n="meta.description" />
-    <meta name="theme-color" content="#e67f3c" />
+    <meta name="theme-color" content="#f39a55" />
     <link rel="canonical" href="https://mimesis.fun/" />
     <link rel="alternate" hreflang="x-default" href="https://mimesis.fun/" />
     <link rel="alternate" hreflang="en" href="https://mimesis.fun/" />
@@ -25,16 +25,20 @@
     <meta name="apple-itunes-app" content="app-id=1559423136" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Nunito:wght@600;700;800&amp;display=swap" />
     <link rel="stylesheet" href="/styles.css" />
     <script defer data-website-id="dfid_zkP2b7EROoZs2gVFqOLAA" data-domain="mimesis.fun" src="https://datafa.st/js/script.js"></script>
     <script defer src="/i18n.js"></script>
+    <script defer src="/site.js"></script>
   </head>
   <body>
     <header class="site-header container">
       <div class="bar">
         <a class="brand" data-localize href="/" data-i18n-aria="nav.home" aria-label="Mimesis, home">
           <img src="/img/icon.webp" width="38" height="38" alt="" />
-          Mimesis
+          <span class="brand-name">Mimesis</span>
         </a>
         <nav class="site-nav" data-i18n-aria="nav.primary" aria-label="Main">
           <a data-localize href="/#how-to-play" data-i18n="nav.how">How to play</a>
@@ -42,8 +46,9 @@
           <details class="lang">
             <summary>
               <span class="visually-hidden" data-i18n="nav.language">Language</span>
+              <svg class="lang-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" /></svg>
               <span class="lang-current" lang="en">English</span>
-              <span aria-hidden="true">▾</span>
+              <span class="lang-caret" aria-hidden="true">▾</span>
             </summary>
             <div class="lang-menu">
               <a href="/en/?choose=1" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a>
@@ -82,7 +87,7 @@
           <p class="free" data-i18n="hero.free">Free forever on iPhone, iPad and Android.</p>
         </div>
         <div class="hero-phones" aria-hidden="true">
-          <div class="phone"><img src="/img/teams.webp" width="660" height="1434" alt="" /></div>
+          <div class="phone"><img src="/img/teams.webp" width="660" height="1434" alt="" fetchpriority="high" /></div>
           <div class="phone"><img src="/img/handoff.webp" width="660" height="1434" alt="" /></div>
         </div>
       </section>
@@ -91,7 +96,7 @@
       <section id="how-to-play" aria-labelledby="how-title">
         <h2 class="section-title" id="how-title" data-i18n="how.title">How to play</h2>
         <p class="section-lead" data-i18n="how.lead">No board, no cards to shuffle. Mimesis handles the teams, the timer, and the scores.</p>
-        <video class="promo" data-video src="/video/mimesis-en.mp4" poster="/video/poster-en.webp" width="1920" height="1080" controls muted autoplay loop playsinline preload="metadata" data-i18n-aria="how.video" aria-label="Video: a game of Mimesis"></video>
+        <video class="promo" data-video src="/video/mimesis-en.mp4" poster="/video/poster-en.webp" width="1920" height="1080" controls muted loop playsinline preload="none" data-i18n-aria="how.video" aria-label="Video: a game of Mimesis"></video>
         <div class="cards">
           <article class="card">
             <span class="badge">1</span>
@@ -109,7 +114,7 @@
             <p data-i18n="how.mime.body">No talking, singing, or writing. Each card your team finds scores a point.</p>
           </article>
         </div>
-        <div class="gallery" data-i18n-aria="gallery.label" aria-label="Mimesis screenshots">
+        <div class="gallery" role="region" tabindex="0" data-i18n-aria="gallery.label" aria-label="Mimesis screenshots">
           <div class="phone"><img src="/img/themes.webp" width="660" height="1434" alt="Theme picker" data-i18n-alt="gallery.themes" loading="lazy" /></div>
           <div class="phone"><img src="/img/handoff.webp" width="660" height="1434" alt="Next team's turn" data-i18n-alt="gallery.handoff" loading="lazy" /></div>
           <div class="phone"><img src="/img/winner.webp" width="660" height="1434" alt="Winner screen" data-i18n-alt="gallery.winner" loading="lazy" /></div>
