@@ -11,6 +11,8 @@ const config: CapacitorConfig = {
       launchAutoHide: false,
       backgroundColor: '#e67f3c',
       androidScaleType: 'CENTER_CROP',
+      // Capacitor 9 changed the Android default to 0; keep the previous 200 ms fade.
+      launchFadeOutDuration: 200,
     },
     CapacitorUpdater: {
       version: pkg.version,

@@ -7,10 +7,11 @@
 		"SplashScreen": {
 			"launchAutoHide": false,
 			"backgroundColor": "#e67f3c",
-			"androidScaleType": "CENTER_CROP"
+			"androidScaleType": "CENTER_CROP",
+			"launchFadeOutDuration": 200
 		},
 		"CapacitorUpdater": {
-			"version": "3.17.0",
+			"version": "3.18.1",
 			"autoUpdate": true,
 			"autoSplashscreen": true,
 			"directUpdate": "atInstall",

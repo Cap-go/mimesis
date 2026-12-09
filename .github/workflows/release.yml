@@ -135,7 +135,7 @@ jobs:
           PLAY_CONFIG_JSON: ${{ secrets.PLAY_CONFIG_JSON }}
         run: |
           SYNC="--sync-android-version"
-          if [ "${{ matrix.platform }}" = "ios" ]; then SYNC="--sync-ios-version --ios-automatic-release"; fi
+          if [ "${{ matrix.platform }}" = "ios" ]; then SYNC="--sync-ios-version --ios-automatic-release --xcode-version 27"; fi
           # Pushes always submit. A manual run with review off uploads only: a TestFlight build on iOS,
           # a production draft on Google Play, both left for the next review.
           REVIEW="--submit-to-store-review"
