@@ -16,9 +16,9 @@ const config: CapacitorConfig = {
     },
     CapacitorUpdater: {
       version: pkg.version,
-      autoUpdate: true,
+      // Updater 9 removed directUpdate; 'atInstall' applies an update right after a fresh install or store update.
+      autoUpdate: 'atInstall',
       autoSplashscreen: true,
-      directUpdate: 'atInstall',
       defaultChannel: 'production',
     },
     SystemBars: {

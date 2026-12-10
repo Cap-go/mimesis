@@ -12,9 +12,8 @@
 		},
 		"CapacitorUpdater": {
 			"version": "3.18.1",
-			"autoUpdate": true,
+			"autoUpdate": "atInstall",
 			"autoSplashscreen": true,
-			"directUpdate": "atInstall",
 			"defaultChannel": "production"
 		},
 		"SystemBars": {
