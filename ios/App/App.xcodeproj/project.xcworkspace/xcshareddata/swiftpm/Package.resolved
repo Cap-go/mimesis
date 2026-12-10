@@ -1,22 +1,13 @@
 {
-  "originHash" : "6a4c53b38073b0deca18de5a8f1f9dbe4b8c5acf91758353a41f6edd977026a8",
+  "originHash" : "308ac5aa52027895ef39b915a57af2d6efb0701131a420f281362828139bc2c8",
   "pins" : [
-    {
-      "identity" : "capacitor-swift-pm",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/ionic-team/capacitor-swift-pm.git",
-      "state" : {
-        "revision" : "4c7f346d16196e21fbe23d4a7a6fc7af62af6742",
-        "version" : "8.5.3"
-      }
-    },
     {
       "identity" : "crisp-sdk-ios",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/crisp-im/crisp-sdk-ios.git",
       "state" : {
-        "revision" : "69d4bace9d04fc83f76d779db97515015092ed33",
-        "version" : "3.0.1"
+        "revision" : "8b485de402ab065b2445dd5a0c86271a0c0b4241",
+        "version" : "3.2.0"
       }
     },
     {

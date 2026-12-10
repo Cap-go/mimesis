@@ -11,12 +11,14 @@ const config: CapacitorConfig = {
       launchAutoHide: false,
       backgroundColor: '#e67f3c',
       androidScaleType: 'CENTER_CROP',
+      // Capacitor 9 changed the Android default to 0; keep the previous 200 ms fade.
+      launchFadeOutDuration: 200,
     },
     CapacitorUpdater: {
       version: pkg.version,
-      autoUpdate: true,
+      // Updater 9 removed directUpdate; 'atInstall' applies an update right after a fresh install or store update.
+      autoUpdate: 'atInstall',
       autoSplashscreen: true,
-      directUpdate: 'atInstall',
       defaultChannel: 'production',
     },
     SystemBars: {
