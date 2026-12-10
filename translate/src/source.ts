@@ -63,7 +63,14 @@ const THEME_HINTS: Record<string, string> = {
   'fun.mimesis.rebus_plus': 'longer word puzzles with 3 or 4 parts',
 }
 
+// Strings that must be translated exactly, without shortening or rewording.
+const UI_HINTS: Record<string, string> = {
+  liveUpdates: 'liveUpdates: store-required disclosure of how the app is updated (App Review 2.5.19). Translate every sentence accurately and completely; do not shorten, soften or add claims.',
+}
+
 function uiHint(key: string): string {
+  if (UI_HINTS[key])
+    return UI_HINTS[key]
   const theme = THEME_HINTS[key]
   return theme ? `${key}: name of a game theme (card category) holding ${theme}. Give the short, catchy name a party game sold in that country would use, not a word-for-word translation.` : key
 }
