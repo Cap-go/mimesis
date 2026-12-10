@@ -33,6 +33,8 @@ Every push to `main` runs [`release.yml`](.github/workflows/release.yml):
 2. The web build is uploaded to the Capgo `production` channel with `--delta`. Every installed app with compatible native code gets it on next launch, no store review.
 3. `capgo bundle compatibility` compares the native plugins with what is in the stores. When native code changed, Capgo Cloud Build compiles iOS and Android and runs `--submit-to-store-review`, so both builds go to App Store and Google Play review automatically. `--auto-min-update-version` keeps the new bundle away from older store builds until they update.
 
+App Review notes: [`store/app-review-notes.txt`](store/app-review-notes.txt) holds the live updates disclosure (App Review Guideline 2.5.19). `fastlane ios listing` sets it on the editable version along with the listing, so run it (or paste the file in App Store Connect > App Review Information > Notes) before every iOS submission; Capgo Cloud Build does not set review notes. The app shows the matching text in Settings under "Live updates".
+
 Other workflows: [`ci.yml`](.github/workflows/ci.yml) (lint, types, tests, build), [`deploy_api.yml`](.github/workflows/deploy_api.yml) (Worker + D1 migrations), [`deploy_translate.yml`](.github/workflows/deploy_translate.yml) (translation Worker) and [`deploy_website.yml`](.github/workflows/deploy_website.yml).
 
 Required secrets: `CAPGO_TOKEN`, `CLOUDFLARE_API_TOKEN`, plus the Capgo build credentials (`BUILD_CERTIFICATE_BASE64`, `P12_PASSWORD`, `APPLE_KEY_ID`, `APPLE_ISSUER_ID`, `APPLE_KEY_CONTENT`, `APP_STORE_CONNECT_TEAM_ID`, `CAPGO_IOS_PROVISIONING_MAP`, `ANDROID_KEYSTORE_FILE`, `KEYSTORE_KEY_ALIAS`, `KEYSTORE_KEY_PASSWORD`, `KEYSTORE_STORE_PASSWORD`, `PLAY_CONFIG_JSON`).
@@ -78,7 +80,7 @@ bun scripts/capture-screenshots.ts <raw> iphone=<udid> ipad=<udid> android=<adb 
 bun scripts/compose-screenshots.ts <raw>   # also renders store/play/<store-locale>/feature-graphic.png
 ```
 
-Push the listings (text, screenshots, Play graphics) for every language with fastlane:
+Push the listings (text, screenshots, Play graphics, and on iOS the App Review notes from `store/app-review-notes.txt`) for every language with fastlane:
 
 ```bash
 fastlane ios listing version:<editable App Store version>
