@@ -20,7 +20,7 @@
         "@capgo/capacitor-native-audio": "^9.0.0",
         "@capgo/capacitor-native-navigation": "^9.2.0",
         "@capgo/capacitor-transitions": "^9.0.2",
-        "@capgo/capacitor-updater": "^9.0.6",
+        "@capgo/capacitor-updater": "^9.1.0",
         "@fontsource-variable/bricolage-grotesque": "^5.3.0",
         "@fontsource-variable/nunito": "^5.3.0",
         "canvas-confetti": "^1.9.4",
@@ -114,7 +114,7 @@
 
     "@capgo/capacitor-transitions": ["@capgo/capacitor-transitions@9.0.2", "", { "peerDependencies": { "react": ">=18.0.0", "react-dom": ">=18.0.0", "solid-js": ">=1.0.0", "svelte": ">=4.0.0", "vue": ">=3.0.0" }, "optionalPeers": ["react", "react-dom", "solid-js", "svelte", "vue"] }, "sha512-50JRi1oFTjeRNKTM46Dtr9hH3mwlNG0vNuy6jYu0eJeFRDkFH+1RiZ4NzuZbofsrkqqDuyvxBjyfGMxA2AebLQ=="],
 
-    "@capgo/capacitor-updater": ["@capgo/capacitor-updater@9.0.6", "", { "peerDependencies": { "@capacitor/core": "^9.0.0" } }, "sha512-v8qDjvGUYcTMHnIJHyd+2Nka+JfxA3xWwXi4ZF+L48wb4XjgZVB1+1dhr1pCO99mAfsjw96K1MBNVQ929DWFyQ=="],
+    "@capgo/capacitor-updater": ["@capgo/capacitor-updater@9.1.0", "", { "peerDependencies": { "@capacitor/core": "^9.0.0" } }, "sha512-9DIOctReOwWjOp13KXaeuzKGHsw5CZ09G7maN442mqURpdAtDF150jfjppiPW0mbxjWTAdcKoeOXA0xxbv1W9w=="],
 
     "@clack/core": ["@clack/core@1.6.0", "", { "dependencies": { "fast-string-width": "^3.0.2", "fast-wrap-ansi": "^0.2.0", "sisteransi": "^2.0.0" } }, "sha512-4GZynIB2IIe431odxesswvWTCP6orvqd6e2b07b3VFWBQRqUqIHc/EPIZwFoKS692QBp+ooPuXKaJV8g4kXuYA=="],
 
