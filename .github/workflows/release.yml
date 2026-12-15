@@ -1,6 +1,6 @@
 name: Release
 
-# Every push to main ships:
+# App changes pushed to main follow this release process:
 #   1. capacitor-standard-version bumps the version (package.json + native projects) and tags it.
 #   2. The web bundle goes live to every compatible install through Capgo live updates.
 #   3. When native code changed, Capgo Cloud Build builds iOS and Android and submits both
