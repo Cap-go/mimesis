@@ -27,13 +27,13 @@ Mimesis is the reference app for the [Capgo](https://capgo.app) stack: a Vue web
 
 ## Release pipeline
 
-Every push to `main` runs [`release.yml`](.github/workflows/release.yml):
+App changes pushed to `main` run [`release.yml`](.github/workflows/release.yml):
 
 1. `capacitor-standard-version` bumps `package.json`, `android/app/build.gradle` and the Xcode project from the conventional commits, writes `CHANGELOG.md` and tags the release.
 2. The web build is uploaded to the Capgo `production` channel with `--delta`. Every installed app with compatible native code gets it on next launch, no store review.
-3. `capgo bundle compatibility` compares the native plugins with what is in the stores. When native code changed, Capgo Cloud Build compiles iOS and Android and sends Android to Google Play production review. Manual runs with `review` off create a Play draft. iOS always stops at TestFlight. Select the build and verify the notes below before submitting it in App Store Connect. `--auto-min-update-version` keeps the new bundle away from older store builds until they update.
+3. `capgo bundle compatibility` compares the native plugins with what is in the stores. When native code changed, Capgo Cloud Build compiles iOS and Android and sends Android to Google Play production review. On a manual run, turning `review` off creates a Play draft only if a native build runs. Enable `native` to force the build when the compatibility check finds no native changes. iOS always stops at TestFlight. Select the build and verify the notes below before submitting it in App Store Connect. `--auto-min-update-version` keeps the new bundle away from older store builds until they update.
 
-App Review notes: [`store/app-review-notes.txt`](store/app-review-notes.txt) holds the live updates disclosure (App Review Guideline 2.5.19). `fastlane ios listing` sets it on the editable version along with the listing, so run it (or paste the file in App Store Connect > App Review Information > Notes) before every iOS submission; Capgo Cloud Build does not set review notes. The app shows the matching text in Settings under "Live updates".
+App Review notes: [`store/app-review-notes.txt`](store/app-review-notes.txt) holds the live updates disclosure (App Review Guideline 2.5.19). Before every iOS submission, paste the text in App Store Connect > App Review Information > Notes and verify it on the target version. Capgo Cloud Build does not set review notes. Use `fastlane ios listing` only for a full listing refresh. It also uploads metadata and screenshots and sets the demo account requirement to false because Mimesis requires no sign-in. The app shows the matching text in Settings under "Live updates".
 
 Other workflows: [`ci.yml`](.github/workflows/ci.yml) (lint, types, tests, build), [`deploy_api.yml`](.github/workflows/deploy_api.yml) (Worker + D1 migrations), [`deploy_translate.yml`](.github/workflows/deploy_translate.yml) (translation Worker) and [`deploy_website.yml`](.github/workflows/deploy_website.yml).
 
