@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.19.0](https://github.com/Cap-go/mimesis/compare/3.18.1...3.19.0) (2026-12-15)
+
+
+### Features
+
+* **settings:** disclose Capgo live updates and hold iOS at TestFlight ([#43](https://github.com/Cap-go/mimesis/issues/43)) ([30da03b](https://github.com/Cap-go/mimesis/commit/30da03be2208cb341db25bae8335dd8bb10f16e9))
+* **website:** UI, UX, motion and speed polish ([#39](https://github.com/Cap-go/mimesis/issues/39)) ([7a3eba4](https://github.com/Cap-go/mimesis/commit/7a3eba4eec91163b1200310d60ab79685ac8e2e1))
+
 ## [3.18.1](https://github.com/Cap-go/mimesis/compare/3.18.0...3.18.1) (2026-12-06)
 
 ## [3.18.0](https://github.com/Cap-go/mimesis/compare/3.17.0...3.18.0) (2026-12-05)
