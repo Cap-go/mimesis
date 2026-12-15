@@ -1,10 +1,10 @@
 name: Release
 
-# Every push to main ships:
+# App changes pushed to main follow this release process:
 #   1. capacitor-standard-version bumps the version (package.json + native projects) and tags it.
 #   2. The web bundle goes live to every compatible install through Capgo live updates.
 #   3. When native code changed, Capgo Cloud Build builds iOS and Android and submits both
-#      to App Store and Google Play review (a manual run can upload without submitting).
+#      to TestFlight and Google Play. App Review waits for the disclosure check.
 on:
   push:
     branches: [main]
@@ -25,7 +25,7 @@ on:
         type: boolean
         default: false
       review:
-        description: Submit the store builds for review (off leaves them ready for the next review)
+        description: Submit Android for Google Play review (off creates a draft). iOS always stops at TestFlight.
         type: boolean
         default: true
 
@@ -134,14 +134,18 @@ jobs:
           KEYSTORE_STORE_PASSWORD: ${{ secrets.KEYSTORE_STORE_PASSWORD }}
           PLAY_CONFIG_JSON: ${{ secrets.PLAY_CONFIG_JSON }}
         run: |
-          SYNC="--sync-android-version"
-          if [ "${{ matrix.platform }}" = "ios" ]; then SYNC="--sync-ios-version --ios-automatic-release --xcode-version 27"; fi
-          # Pushes always submit. A manual run with review off uploads only: a TestFlight build on iOS,
-          # a production draft on Google Play, both left for the next review.
-          REVIEW="--submit-to-store-review"
-          if [ "${{ inputs.review }}" = "false" ]; then
-            REVIEW=""
-            if [ "${{ matrix.platform }}" = "android" ]; then REVIEW="--android-track production --android-release-status draft"; fi
+          SYNC=(--sync-android-version)
+          if [ "${{ matrix.platform }}" = "ios" ]; then SYNC=(--sync-ios-version --xcode-version 27); fi
+          # Upload iOS to TestFlight only. Verify the review notes on the selected
+          # version before submitting in App Store Connect (see README).
+          REVIEW=()
+          if [ "${{ matrix.platform }}" = "android" ]; then
+            REVIEW=(--android-track production)
+            if [ "${{ inputs.review }}" = "false" ]; then
+              REVIEW+=(--android-release-status draft)
+            else
+              REVIEW+=(--android-release-status completed --submit-to-store-review)
+            fi
           fi
           # "What's new" for every store locale, from store/listing/<locale>.json (mapped by store/locales.json).
           STORE_KEY=play
@@ -160,4 +164,4 @@ jobs:
             --ai-analytics \
             --output-upload \
             --output-retention 7d \
-            $REVIEW $SYNC
+            "${REVIEW[@]}" "${SYNC[@]}"

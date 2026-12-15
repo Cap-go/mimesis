@@ -27,11 +27,13 @@ Mimesis is the reference app for the [Capgo](https://capgo.app) stack: a Vue web
 
 ## Release pipeline
 
-Every push to `main` runs [`release.yml`](.github/workflows/release.yml):
+App changes pushed to `main` run [`release.yml`](.github/workflows/release.yml):
 
 1. `capacitor-standard-version` bumps `package.json`, `android/app/build.gradle` and the Xcode project from the conventional commits, writes `CHANGELOG.md` and tags the release.
 2. The web build is uploaded to the Capgo `production` channel with `--delta`. Every installed app with compatible native code gets it on next launch, no store review.
-3. `capgo bundle compatibility` compares the native plugins with what is in the stores. When native code changed, Capgo Cloud Build compiles iOS and Android and runs `--submit-to-store-review`, so both builds go to App Store and Google Play review automatically. `--auto-min-update-version` keeps the new bundle away from older store builds until they update.
+3. `capgo bundle compatibility` compares the native plugins with what is in the stores. When native code changed, Capgo Cloud Build compiles iOS and Android and sends Android to Google Play production review. On a manual run, turning `review` off creates a Play draft only if a native build runs. Enable `native` to force the build when the compatibility check finds no native changes. iOS always stops at TestFlight. Select the build and verify the notes below before submitting it in App Store Connect. `--auto-min-update-version` keeps the new bundle away from older store builds until they update.
+
+App Review notes: [`store/app-review-notes.txt`](store/app-review-notes.txt) holds the live updates disclosure (App Review Guideline 2.5.19). Before every iOS submission, paste the text in App Store Connect > App Review Information > Notes and verify it on the target version. Capgo Cloud Build does not set review notes. Use `fastlane ios listing` only for a full listing refresh. It also uploads metadata and screenshots and sets the demo account requirement to false because Mimesis requires no sign-in. The app shows the matching text in Settings under "Live updates".
 
 Other workflows: [`ci.yml`](.github/workflows/ci.yml) (lint, types, tests, build), [`deploy_api.yml`](.github/workflows/deploy_api.yml) (Worker + D1 migrations), [`deploy_translate.yml`](.github/workflows/deploy_translate.yml) (translation Worker) and [`deploy_website.yml`](.github/workflows/deploy_website.yml).
 
@@ -78,7 +80,7 @@ bun scripts/capture-screenshots.ts <raw> iphone=<udid> ipad=<udid> android=<adb 
 bun scripts/compose-screenshots.ts <raw>   # also renders store/play/<store-locale>/feature-graphic.png
 ```
 
-Push the listings (text, screenshots, Play graphics) for every language with fastlane:
+Push the listings (text, screenshots, Play graphics, and on iOS the App Review notes from `store/app-review-notes.txt`) for every language with fastlane:
 
 ```bash
 fastlane ios listing version:<editable App Store version>

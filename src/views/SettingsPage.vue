@@ -111,6 +111,12 @@ onMounted(async () => {
       <p class="max-w-xs text-xs leading-relaxed text-plum-900/60">
         {{ t('builtWith') }}
       </p>
+      <div class="mt-2 max-w-xs text-xs leading-relaxed text-plum-900/60">
+        <h2 class="font-bold text-plum-900/70">
+          {{ t('liveUpdatesTitle') }}
+        </h2>
+        <p>{{ t('liveUpdates') }}</p>
+      </div>
       <button
         type="button"
         class="mt-3 flex min-h-11 items-center gap-2 rounded-full border border-plum-900/10 bg-white/60 py-1.5 pl-1.5 pr-4 text-sm font-bold text-plum-900 shadow-card active:scale-95"
