@@ -28,14 +28,12 @@
 -keep class ee.forgr.** { *; }
 -keep class app.capgo.** { *; }
 
-# @capgo/capacitor-updater ships these rules but does not declare them as
-# consumer rules.
 -keepattributes *Annotation*, Signature, InnerClasses, EnclosingMethod
 -keep class * implements com.getcapacitor.PluginHandle {
     public void invoke(java.lang.String, com.getcapacitor.PluginCall);
 }
 
-# Reflective lookups: updater (androidx.webkit), native-audio (HLS).
+# Reflective lookups for WebView and native audio.
 -keep class androidx.webkit.WebViewFeature { *; }
 -keep class androidx.webkit.WebViewCompat { *; }
 -keep class androidx.media3.exoplayer.hls.HlsMediaSource { *; }

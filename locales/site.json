@@ -1,8 +1,6 @@
 {
-  "capgo.body": "Mimesis is Capgo's reference app: a Vue app on iOS and Android with Capacitor, updated live and published to the stores on every commit.",
+  "capgo.nativeBuilds": "Mimesis is Capgo's reference app: a Vue app on iOS and Android with Capacitor, built and signed with Capgo Cloud Build.",
   "capgo.code": "See the code on GitHub",
-  "capgo.live.body": "every new version reaches your phone without waiting on the stores.",
-  "capgo.live.label": "Live updates",
   "capgo.nav.body": "a Liquid Glass tab bar on iOS and Material on Android.",
   "capgo.nav.label": "Native navigation",
   "capgo.offline.body": "the cards stay on the phone, so you can play with no connection.",

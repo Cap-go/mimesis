@@ -10,12 +10,6 @@
 			"androidScaleType": "CENTER_CROP",
 			"launchFadeOutDuration": 200
 		},
-		"CapacitorUpdater": {
-			"version": "3.18.1",
-			"autoUpdate": "atInstall",
-			"autoSplashscreen": true,
-			"defaultChannel": "production"
-		},
 		"SystemBars": {
 			"insetsHandling": "css",
 			"style": "LIGHT"
@@ -42,7 +36,6 @@
 		"TextZoomPlugin",
 		"CapacitorCrispPlugin",
 		"NativeAudio",
-		"NativeNavigationPlugin",
-		"CapacitorUpdaterPlugin"
+		"NativeNavigationPlugin"
 	]
 }

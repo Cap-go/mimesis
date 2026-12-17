@@ -20,7 +20,6 @@ async function followSystemTextSize(): Promise<void> {
 }
 
 export async function initTextSize(): Promise<void> {
-  // Live updates can reach native builds that predate the plugin: keep the default size there.
   if (platform !== 'ios' || !Capacitor.isPluginAvailable('TextZoom'))
     return
   await followSystemTextSize()

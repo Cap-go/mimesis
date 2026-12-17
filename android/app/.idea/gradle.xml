@@ -21,7 +21,6 @@
             <option value="$PROJECT_DIR$/../node_modules/@capacitor/preferences/android" />
             <option value="$PROJECT_DIR$/../node_modules/@capacitor/splash-screen/android" />
             <option value="$PROJECT_DIR$/../node_modules/@capacitor/status-bar/android" />
-            <option value="$PROJECT_DIR$/../node_modules/@capgo/capacitor-updater/android" />
           </set>
         </option>
       </GradleProjectSettings>

@@ -1,18 +1,17 @@
 <script setup lang="ts">
-import type { BuildInfo } from '~/services/updater'
 import { InAppReview } from '@capacitor-community/in-app-review'
+import { App } from '@capacitor/app'
 import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppPage from '~/components/AppPage.vue'
 import { openChat } from '~/services/crisp'
 import { tap } from '~/services/haptics'
 import { isNative } from '~/services/platform'
-import { getBuildInfo } from '~/services/updater'
 import { ROUND_OPTIONS, SCORE_OPTIONS, useSettingsStore } from '~/store/settings'
 
 const { t } = useI18n()
 const settings = useSettingsStore()
-const build = ref<BuildInfo | null>(null)
+const version = ref(import.meta.env.VITE_APP_VERSION as string)
 
 function open(url: string) {
   window.open(url, '_blank', 'noopener')
@@ -26,7 +25,8 @@ function rate() {
 }
 
 onMounted(async () => {
-  build.value = await getBuildInfo()
+  if (isNative)
+    version.value = await App.getInfo().then(info => info.version).catch(() => version.value)
 })
 </script>
 
@@ -97,9 +97,7 @@ onMounted(async () => {
     <footer class="mt-auto flex flex-col items-center gap-1 pt-4 text-center text-sm font-semibold text-plum-900/70">
       <img src="/assets/icon/icon.png" alt="" class="mb-2 size-14 rounded-2xl shadow-card" aria-hidden="true">
       <p>
-        {{ t('version', { v: build?.native ?? '' }) }}<template v-if="build && build.bundle !== build.native">
-          · {{ build.bundle }}
-        </template>
+        {{ t('version', { v: version }) }}
       </p>
       <i18n-t keypath="madeBy" tag="p">
         <template #name>
@@ -111,12 +109,6 @@ onMounted(async () => {
       <p class="max-w-xs text-xs leading-relaxed text-plum-900/60">
         {{ t('builtWith') }}
       </p>
-      <div class="mt-2 max-w-xs text-xs leading-relaxed text-plum-900/60">
-        <h2 class="font-bold text-plum-900/70">
-          {{ t('liveUpdatesTitle') }}
-        </h2>
-        <p>{{ t('liveUpdates') }}</p>
-      </div>
       <button
         type="button"
         class="mt-3 flex min-h-11 items-center gap-2 rounded-full border border-plum-900/10 bg-white/60 py-1.5 pl-1.5 pr-4 text-sm font-bold text-plum-900 shadow-card active:scale-95"

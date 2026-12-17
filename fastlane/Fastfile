@@ -16,7 +16,7 @@ LOCALES = JSON.parse(File.read(File.join(STORE, "locales.json")))
 # App Review (3.1.2) wants the EULA linked from every App Store description.
 LEGAL = "\n\nTerms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPrivacy Policy: https://mimesis.fun/privacy"
 
-# App Review notes (live updates disclosure, App Review Guideline 2.5.19), set on the version with the listing.
+# App Review notes, set on the version with the listing.
 REVIEW_NOTES = File.read(File.join(STORE, "app-review-notes.txt")).strip
 
 def listing(locale)

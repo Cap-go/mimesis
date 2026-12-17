@@ -1,5 +1,4 @@
 import type { CapacitorConfig } from '@capacitor/cli'
-import pkg from './package.json' with { type: 'json' }
 
 const config: CapacitorConfig = {
   appId: 'ee.forgr.mimesis',
@@ -13,13 +12,6 @@ const config: CapacitorConfig = {
       androidScaleType: 'CENTER_CROP',
       // Capacitor 9 changed the Android default to 0; keep the previous 200 ms fade.
       launchFadeOutDuration: 200,
-    },
-    CapacitorUpdater: {
-      version: pkg.version,
-      // Updater 9 removed directUpdate; 'atInstall' applies an update right after a fresh install or store update.
-      autoUpdate: 'atInstall',
-      autoSplashscreen: true,
-      defaultChannel: 'production',
     },
     SystemBars: {
       // Draw edge-to-edge and expose --safe-area-inset-* on every Android WebView version.

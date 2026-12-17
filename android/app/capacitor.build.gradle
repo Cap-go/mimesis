@@ -21,7 +21,6 @@ dependencies {
     implementation project(':capgo-capacitor-crisp')
     implementation project(':capgo-capacitor-native-audio')
     implementation project(':capgo-capacitor-native-navigation')
-    implementation project(':capgo-capacitor-updater')
 
 }
 

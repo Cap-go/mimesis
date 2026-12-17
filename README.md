@@ -9,7 +9,7 @@ The charades party game: one phone, friends, zero words. In English, French, Spa
   <img src="store/screenshots/en-US/ios-6.9/05-winner.jpg" width="200" alt="Winner" />
 </p>
 
-Mimesis is the reference app for the [Capgo](https://capgo.app) stack: a Vue web app shipped as a native iOS and Android app with Capacitor, updated over the air, built in the cloud and published to both stores from one push to `main`.
+Mimesis is the reference app for the [Capgo](https://capgo.app) stack: a Vue web app shipped as a native iOS and Android app with Capacitor, built and signed with Capgo Cloud Build.
 
 ## Stack
 
@@ -19,7 +19,6 @@ Mimesis is the reference app for the [Capgo](https://capgo.app) stack: a Vue web
 | Native shell                       | [Capacitor 8](https://capacitorjs.com)                                                                                                                               |
 | Native chrome                      | [`@capgo/capacitor-native-navigation`](https://github.com/Cap-go/capacitor-native-navigation): system tab bar (Liquid Glass on iOS 26+), navbar and safe-area insets |
 | Page transitions                   | [`@capgo/capacitor-transitions`](https://github.com/Cap-go/capacitor-transitions): iOS/Android page stack with swipe back                                            |
-| Live updates                       | [`@capgo/capacitor-updater`](https://github.com/Cap-go/capacitor-updater)                                                                                            |
 | Native builds and store publishing | [Capgo Cloud Build](https://capgo.app/docs/cli/cloud-build/getting-started/)                                                                                         |
 | Other plugins                      | `@capgo/native-audio`, `@capgo/capacitor-crisp`, `@capacitor/haptics`, keep-awake, in-app review                                                                     |
 | Backend                            | Cloudflare Worker + D1 + R2 in [`backend/`](backend), served at `api.mimesis.fun`                                                                                    |
@@ -27,13 +26,9 @@ Mimesis is the reference app for the [Capgo](https://capgo.app) stack: a Vue web
 
 ## Release pipeline
 
-App changes pushed to `main` run [`release.yml`](.github/workflows/release.yml):
+Pushes to `main` run CI. To ship a native release, bump the version in package.json and the native projects, then run [Release](.github/workflows/release.yml) manually. The workflow builds both platforms, sends iOS to TestFlight and submits Android to production review. Turn off `review` to create a Play draft.
 
-1. `capacitor-standard-version` bumps `package.json`, `android/app/build.gradle` and the Xcode project from the conventional commits, writes `CHANGELOG.md` and tags the release.
-2. The web build is uploaded to the Capgo `production` channel with `--delta`. Every installed app with compatible native code gets it on next launch, no store review.
-3. `capgo bundle compatibility` compares the native plugins with what is in the stores. When native code changed, Capgo Cloud Build compiles iOS and Android and sends Android to Google Play production review. On a manual run, turning `review` off creates a Play draft only if a native build runs. Enable `native` to force the build when the compatibility check finds no native changes. iOS always stops at TestFlight. Select the build and verify the notes below before submitting it in App Store Connect. `--auto-min-update-version` keeps the new bundle away from older store builds until they update.
-
-App Review notes: [`store/app-review-notes.txt`](store/app-review-notes.txt) holds the live updates disclosure (App Review Guideline 2.5.19). Before every iOS submission, paste the text in App Store Connect > App Review Information > Notes and verify it on the target version. Capgo Cloud Build does not set review notes. Use `fastlane ios listing` only for a full listing refresh. It also uploads metadata and screenshots and sets the demo account requirement to false because Mimesis requires no sign-in. The app shows the matching text in Settings under "Live updates".
+Before submitting iOS, select the build and verify the [review notes](store/app-review-notes.txt) on the target version in App Store Connect. Capgo Cloud Build does not set the notes. Use `fastlane ios listing` only for a full refresh of metadata and screenshots.
 
 Other workflows: [`ci.yml`](.github/workflows/ci.yml) (lint, types, tests, build), [`deploy_api.yml`](.github/workflows/deploy_api.yml) (Worker + D1 migrations), [`deploy_translate.yml`](.github/workflows/deploy_translate.yml) (translation Worker) and [`deploy_website.yml`](.github/workflows/deploy_website.yml).
 

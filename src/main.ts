@@ -3,7 +3,6 @@ import { Device } from '@capacitor/device'
 import { SplashScreen } from '@capacitor/splash-screen'
 import { StatusBar, Style } from '@capacitor/status-bar'
 import { initTransitions } from '@capgo/capacitor-transitions/vue'
-import { CapacitorUpdater } from '@capgo/capacitor-updater'
 import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router'
@@ -42,8 +41,6 @@ async function init() {
   // iOS web views apply :active only when a touch listener exists: without it, buttons show their
   // pressed state late or never. A passive no-op listener makes the press show as the finger lands.
   document.addEventListener('touchstart', () => {}, { passive: true })
-  if (isNative)
-    void CapacitorUpdater.notifyAppReady()
   initTransitions({ platform: 'auto' })
 
   const app = createApp(App).use(pinia()).use(i18n).use(router)

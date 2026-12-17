@@ -1,7 +1,7 @@
 {
   "name": "mimesis",
   "type": "module",
-  "version": "3.19.0",
+  "version": "3.19.2",
   "license": "AGPL-3.0-only",
   "scripts": {
     "dev": "vite",
@@ -33,7 +33,6 @@
     "@capgo/capacitor-native-audio": "^9.0.0",
     "@capgo/capacitor-native-navigation": "^9.2.0",
     "@capgo/capacitor-transitions": "^9.0.2",
-    "@capgo/capacitor-updater": "^9.1.0",
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
     "@fontsource-variable/nunito": "^5.3.0",
     "canvas-confetti": "^1.9.4",

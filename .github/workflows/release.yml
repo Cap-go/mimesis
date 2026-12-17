@@ -1,29 +1,9 @@
 name: Release
 
-# App changes pushed to main follow this release process:
-#   1. capacitor-standard-version bumps the version (package.json + native projects) and tags it.
-#   2. The web bundle goes live to every compatible install through Capgo live updates.
-#   3. When native code changed, Capgo Cloud Build builds iOS and Android and submits both
-#      to TestFlight and Google Play. App Review waits for the disclosure check.
+# CI verifies pushes separately. Only an explicit dispatch builds store binaries.
 on:
-  push:
-    branches: [main]
-    # Website, API and store assets ship through their own workflows.
-    paths-ignore:
-      - 'website/**'
-      - 'backend/**'
-      - 'translate/**'
-      - 'store/**'
-      - 'fastlane/**'
-      - '**/*.md'
-      - '.github/workflows/deploy_*.yml'
-      - .github/workflows/ci.yml
   workflow_dispatch:
     inputs:
-      native:
-        description: Force native store builds even if the bundle is compatible
-        type: boolean
-        default: false
       review:
         description: Submit Android for Google Play review (off creates a draft). iOS always stops at TestFlight.
         type: boolean
@@ -34,77 +14,25 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: read
 
 env:
   APP_ID: ee.forgr.mimesis
   CAPGO_TOKEN: ${{ secrets.CAPGO_TOKEN }}
 
 jobs:
-  version:
-    if: "!startsWith(github.event.head_commit.message, 'chore(release):')"
+  verify:
     runs-on: ubuntu-latest
-    outputs:
-      version: ${{ steps.bump.outputs.version }}
-      sha: ${{ steps.bump.outputs.sha }}
     steps:
       - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-      - uses: oven-sh/setup-bun@v2
-      - name: Bump version and changelog
-        id: bump
-        run: |
-          # Manual runs re-ship the current version (e.g. retry a store build) without bumping.
-          if [ "${{ github.event_name }}" = "push" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            bunx capacitor-standard-version
-            git push origin HEAD:main --follow-tags
-          fi
-          echo "version=$(jq -r .version package.json)" >> "$GITHUB_OUTPUT"
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-
-  live-update:
-    needs: version
-    runs-on: ubuntu-latest
-    outputs:
-      native: ${{ steps.compat.outputs.native }}
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          ref: ${{ needs.version.outputs.sha }}
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - run: bun run lint
       - run: bun run test:run
       - run: bun run build
-      - name: Check native compatibility with installed apps
-        id: compat
-        run: |
-          bunx @capgo/cli@latest bundle compatibility "$APP_ID" -c production --text 2>&1 | tee compat.log
-          if grep -q "incompatible with channel" compat.log; then
-            echo "native=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "native=false" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Publish live update
-        if: github.event_name == 'push'
-        run: |
-          # --auto-min-update-version keeps bundles that need new native code away from older store builds.
-          EXTRA=""
-          if [ "${{ steps.compat.outputs.native }}" = "true" ]; then EXTRA="--accept-incompatible"; fi
-          bunx @capgo/cli@latest bundle upload "$APP_ID" \
-            --channel production \
-            --delta \
-            --auto-min-update-version \
-            --comment "${{ needs.version.outputs.version }} $(git log -1 --format=%h)" \
-            --link "${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ needs.version.outputs.version }}" \
-            $EXTRA
 
   store:
-    needs: [version, live-update]
-    if: needs.live-update.outputs.native == 'true' || inputs.native
+    needs: verify
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -114,8 +42,6 @@ jobs:
         platform: [ios, android]
     steps:
       - uses: actions/checkout@v5
-        with:
-          ref: ${{ needs.version.outputs.sha }}
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - run: bun run build && bunx cap sync ${{ matrix.platform }}
@@ -158,7 +84,7 @@ jobs:
           # Capgo cloud simulator (iOS gets a .simulator.ipa, Android the APK); kept for 7 days.
           bunx @capgo/cli@latest build request "$APP_ID" \
             --platform ${{ matrix.platform }} \
-            --store-release-name "${{ needs.version.outputs.version }}" \
+            --store-release-name "$(jq -r .version package.json)" \
             --store-release-notes "$(jq -r .whatsNew store/listing/en-US.json)" \
             "${NOTES[@]}" \
             --ai-analytics \
